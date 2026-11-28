@@ -1,0 +1,13 @@
+#!/usr/bin/env lua
+local m = require("lead_round_robin")
+if #arg < 2 or arg[1] == "-h" or arg[1] == "--help" then
+  io.stderr:write("usage: lead-round-robin REPS LEADS_FILE\nREPS is name:weight[:cap] separated by commas, for example Ana:2,Ben:1,Cy:1:2; LEADS_FILE has one lead per line (- for stdin)\nMore: https://www.onegtmlab.dev/glossary/sales-lead\n")
+  os.exit(2)
+end
+local f = arg[2] == "-" and io.stdin or io.open(arg[2], "r")
+if not f then io.stderr:write("error: cannot read " .. arg[2] .. "\n"); os.exit(1) end
+local leads = {}
+for raw in f:lines() do local line = raw:match("^%s*(.-)%s*$"); if line ~= "" then leads[#leads + 1] = line end end
+local ok, a, b, c = pcall(function() return m.assign(leads, m.parse_reps(arg[1])) end)
+if not ok then io.stderr:write("error: " .. tostring(a) .. "\n"); os.exit(1) end
+print(m.format(a, b, c))
