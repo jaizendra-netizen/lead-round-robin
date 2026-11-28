@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lead-round-robin | OneGTMLab</title>
+<meta name="description" content="Lua library and CLI: weighted round-robin lead assignment with per-rep caps, deterministic, MIT">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">lead-round-robin</h1>
+<p dir="auto">A small Lua library and command-line tool that hands out <a href="https://www.onegtmlab.dev/glossary/sales-lead">sales leads</a> to reps in turn, with a weight per rep and an optional cap.<br>
+Ana at weight 2 gets twice as many leads as Ben at weight 1. It uses smooth weighted round-robin, so a heavier rep's turns are spread out rather than bunched together, and the result<br>
+is the same on every run. Offline, no dependencies.<br>
+Built by <a href="https://www.onegtmlab.dev/glossary/sales-lead">OneGTMLab</a> (GTM engineering for B2B teams).</p>
+<h2 dir="auto">Install</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">luarocks install lead-round-robin</pre></div>
+<h2 dir="auto">Use</h2>
+<p dir="auto"><code class="notranslate">REPS</code> is <code class="notranslate">name:weight[:cap]</code> separated by commas (weight defaults to 1); the leads file has one lead per line, or <code class="notranslate">-</code> reads standard input.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">lead-round-robin Ana:2,Ben:1,Cy:1 leads.txt</pre></div>
+<pre class="notranslate"><code class="notranslate">L1 -&gt; Ana
+L2 -&gt; Ben
+L3 -&gt; Cy
+L4 -&gt; Ana
+L5 -&gt; Ana
+L6 -&gt; Ben
+L7 -&gt; Cy
+L8 -&gt; Ana
+totals: Ana 4, Ben 2, Cy 2
+</code></pre>
+<p dir="auto">With caps, a rep who has reached the cap is skipped and the others take the rest; leads nobody can take are listed as unassigned:</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">lead-round-robin Ana:1:2,Ben:1:2 leads.txt</pre></div>
+<pre class="notranslate"><code class="notranslate">L1 -&gt; Ana
+L2 -&gt; Ben
+L3 -&gt; Ana
+L4 -&gt; Ben
+totals: Ana 2 of 2, Ben 2 of 2
+unassigned (all caps reached): L5, L6, L7, L8
+</code></pre>
+<p dir="auto">A weight of 0 or below, a cap that is not a whole number, a rep listed twice or an unreadable file prints <code class="notranslate">error: ...</code> and exits 1; missing arguments exit 2.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">lua tests/run.lua</pre></div>
+<p dir="auto">MIT licence.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/lead-round-robin">github.com/jaizendra-netizen/lead-round-robin</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

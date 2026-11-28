@@ -1,0 +1,10 @@
+{
+  "name": "lead-round-robin",
+  "description": "Lua library and CLI: weighted round-robin lead assignment with per-rep caps, deterministic, MIT",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
